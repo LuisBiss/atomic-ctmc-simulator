@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+
+core_c/*.o
+core_c/*.so
+core_c/test_gillespie
+
+.DS_Store
+

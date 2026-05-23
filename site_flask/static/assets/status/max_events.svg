@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Max events">
+  <rect width="640" height="360" rx="32" fill="#101827"/>
+  <g fill="none" stroke="#8bb7ff" stroke-width="10" stroke-linecap="round">
+    <path d="M155 112 h110"/>
+    <path d="M155 180 h210"/>
+    <path d="M155 248 h310"/>
+  </g>
+  <g fill="#75f0c6">
+    <circle cx="495" cy="112" r="22"/>
+    <circle cx="495" cy="180" r="22"/>
+    <circle cx="495" cy="248" r="22"/>
+  </g>
+  <text x="320" y="322" text-anchor="middle" fill="#edf5ff" font-family="Arial" font-size="32" font-weight="700">Max events</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Aguardando simulação">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#8bb7ff" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#182235"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" rx="32" fill="url(#g)"/>
+  <circle cx="320" cy="180" r="72" fill="none" stroke="#edf5ff" stroke-width="10" stroke-dasharray="18 16"/>
+  <circle cx="320" cy="180" r="16" fill="#edf5ff"/>
+  <text x="320" y="300" text-anchor="middle" fill="#edf5ff" font-family="Arial" font-size="30" font-weight="700">Aguardando</text>
+</svg>

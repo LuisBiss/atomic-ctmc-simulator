@@ -1,0 +1,7 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+core_c/*.o
+core_c/*.so
+core_c/test_gillespie

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Erro">
+  <rect width="640" height="360" rx="32" fill="#24141a"/>
+  <path d="M320 72 L520 286 H120 Z" fill="#ff7a90" opacity=".25" stroke="#ff7a90" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M320 142 v72" stroke="#ffdde4" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="320" cy="248" r="11" fill="#ffdde4"/>
+  <text x="320" y="326" text-anchor="middle" fill="#ffdde4" font-family="Arial" font-size="34" font-weight="700">Erro</text>
+</svg>

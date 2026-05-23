@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Fizzle">
+  <rect width="640" height="360" rx="32" fill="#1a2030"/>
+  <path d="M120 250 C210 130 280 245 360 130 C430 40 500 95 545 55" fill="none" stroke="#8bb7ff" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+  <circle cx="300" cy="178" r="84" fill="#2d3648"/>
+  <circle cx="300" cy="178" r="48" fill="#0b0f17"/>
+  <path d="M390 135 l72 72 M462 135 l-72 72" stroke="#ff7a90" stroke-width="16" stroke-linecap="round"/>
+  <text x="320" y="304" text-anchor="middle" fill="#edf5ff" font-family="Arial" font-size="34" font-weight="700">Fizzle</text>
+</svg>

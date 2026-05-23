@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Not run">
+  <rect width="640" height="360" rx="32" fill="#171b25"/>
+  <circle cx="252" cy="180" r="58" fill="#2a3850"/>
+  <circle cx="388" cy="180" r="58" fill="#2a3850"/>
+  <path d="M252 180 h136" stroke="#8bb7ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="18 18"/>
+  <path d="M292 138 l-80 84 M212 138 l80 84" stroke="#ff7a90" stroke-width="12" stroke-linecap="round"/>
+  <text x="320" y="308" text-anchor="middle" fill="#edf5ff" font-family="Arial" font-size="32" font-weight="700">Not run</text>
+</svg>

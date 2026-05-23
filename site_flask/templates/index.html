@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulador CTMC/Gillespie</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Cadeia de Markov em Tempo Contínuo</p>
+          <h1>Simulador Gillespie para reação em cadeia</h1>
+          <p>
+            Frontend Flask local comunicando com a API FastAPI. Use presets didáticos,
+            ajuste variáveis físicas e observe o caso retornado pela simulação.
+          </p>
+        </div>
+        <section class="status-card" aria-live="polite">
+          <img id="status-image" src="{{ url_for('static', filename='assets/status/idle.svg') }}" alt="Estado da simulação" />
+          <div>
+            <span id="status-label">Aguardando simulação</span>
+            <small id="status-message">Escolha um preset e execute.</small>
+          </div>
+        </section>
+      </header>
+
+      <section class="grid">
+        <form id="simulation-form" class="panel">
+          <div class="panel-heading">
+            <h2>Definições físicas</h2>
+            <button type="button" id="health-button">Verificar API</button>
+          </div>
+
+          <label class="field wide">
+            Preset
+            <select id="preset-select">
+              {% for key, preset in presets.items() %}
+                <option value="{{ key }}">{{ preset.label }}</option>
+              {% endfor %}
+            </select>
+            <small id="preset-description"></small>
+          </label>
+
+          <label class="field">
+            Nêutrons iniciais
+            <input id="initial_neutrons" name="initial_neutrons" type="number" min="1" step="1" />
+          </label>
+          <label class="field">
+            Enriquecimento U-235
+            <input id="u235_enrichment_fraction" name="u235_enrichment_fraction" type="number" min="0.0001" max="1" step="any" />
+          </label>
+          <label class="field">
+            Densidade U
+            <input id="uranium_density_g_cm3" name="uranium_density_g_cm3" type="number" min="0.0001" step="any" />
+          </label>
+          <label class="field">
+            Massa molar U-235
+            <input id="u235_atomic_mass_g_mol" name="u235_atomic_mass_g_mol" type="number" min="0.0001" step="any" />
+          </label>
+          <label class="field">
+            Avogadro
+            <input id="avogadro_constant" name="avogadro_constant" type="number" min="1" step="any" />
+          </label>
+          <label class="field">
+            Regime
+            <select id="neutron_energy_regime" name="neutron_energy_regime">
+              <option value="fast">fast</option>
+              <option value="thermal">thermal</option>
+            </select>
+          </label>
+          <label class="field">
+            Energia nêutron (MeV)
+            <input id="neutron_energy_mev" name="neutron_energy_mev" type="number" min="0.000001" step="any" />
+          </label>
+          <label class="field">
+            Sigma fissão (barns)
+            <input id="sigma_f_u235_barns" name="sigma_f_u235_barns" type="number" min="0" step="any" />
+          </label>
+          <label class="field">
+            Sigma absorção (barns)
+            <input id="sigma_a_u235_barns" name="sigma_a_u235_barns" type="number" min="0" step="any" />
+          </label>
+          <label class="field">
+            nu U-235
+            <input id="nu_u235" name="nu_u235" type="number" min="0.0001" step="any" />
+          </label>
+          <label class="field">
+            Modelo geométrico
+            <input id="geometry_model" name="geometry_model" type="text" />
+          </label>
+          <label class="field">
+            Prob. vazamento
+            <input id="leakage_probability" name="leakage_probability" type="number" min="0" max="1" step="any" />
+          </label>
+          <label class="field">
+            Prob. não-vazamento
+            <input id="non_leakage_probability" name="non_leakage_probability" type="number" min="0" max="1" step="any" />
+          </label>
+
+          <details class="wide">
+            <summary>Taxas efetivas manuais</summary>
+            <div class="nested-grid">
+              <label class="field">
+                lambda fissão
+                <input id="lambda_fission" name="lambda_fission" type="number" min="0" step="any" />
+              </label>
+              <label class="field">
+                lambda absorção
+                <input id="lambda_absorption" name="lambda_absorption" type="number" min="0" step="any" />
+              </label>
+              <label class="field">
+                lambda escape
+                <input id="lambda_escape" name="lambda_escape" type="number" min="0" step="any" />
+              </label>
+              <label class="field">
+                Nêutrons por fissão
+                <input id="neutrons_per_fission" name="neutrons_per_fission" type="number" min="1" step="1" />
+              </label>
+            </div>
+          </details>
+
+          <h2 class="wide">Limites e seed</h2>
+          <label class="field">
+            max_time
+            <input id="max_time" name="max_time" type="number" min="0.000001" step="any" />
+          </label>
+          <label class="field">
+            max_events
+            <input id="max_events" name="max_events" type="number" min="1" step="1" />
+          </label>
+          <label class="field">
+            neutron_limit
+            <input id="neutron_limit" name="neutron_limit" type="number" min="1" step="1" />
+          </label>
+          <label class="field">
+            max_points
+            <input id="max_points" name="max_points" type="number" min="1" step="1" />
+          </label>
+          <label class="field">
+            seed opcional
+            <input id="seed" name="seed" type="number" min="0" step="1" placeholder="gerada pela API" />
+          </label>
+
+          <button class="primary wide" type="submit">Executar simulação</button>
+        </form>
+
+        <section class="panel results">
+          <div class="panel-heading">
+            <h2>Resultado</h2>
+            <span id="api-state">API não verificada</span>
+          </div>
+          <div class="metric-grid">
+            <div><strong id="metric-seed">-</strong><span>seed</span></div>
+            <div><strong id="metric-events">-</strong><span>eventos</span></div>
+            <div><strong id="metric-final">-</strong><span>nêutrons finais</span></div>
+            <div><strong id="metric-time">-</strong><span>tempo final</span></div>
+          </div>
+          <canvas id="chart" height="180"></canvas>
+          <h3>Resposta da API</h3>
+          <pre id="response-json">Nenhuma resposta ainda.</pre>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      window.ATOMIC_SITE_CONFIG = {
+        presets: {{ presets | tojson }},
+        statusAssets: {{ status_assets | tojson }},
+      };
+    </script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
+
